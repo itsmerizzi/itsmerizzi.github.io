@@ -2,131 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <title>Augusto Rizzi · Software Engineer</title>
-  <meta name="description" content="Backend-focused full stack software engineer with 4+ years in fintech and ERP. PHP, Laravel, Vue.js, Go.">
+  <title>Augusto José Rizzi · Software Engineer</title>
+  <meta name="description" content="Software Engineer with 4+ years in fintech and enterprise software. PHP, Python, Golang. Scalable web platforms.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Augusto Rizzi · Software Engineer">
-  <meta property="og:description" content="Backend-focused full stack software engineer with 4+ years in fintech and ERP. PHP, Laravel, Vue.js, Go.">
+  <meta property="og:title" content="Augusto José Rizzi · Software Engineer">
+  <meta property="og:description" content="Software Engineer with 4+ years in fintech and enterprise software. PHP, Python, Golang. Scalable web platforms.">
   <meta property="og:url" content="https://itsmerizzi.github.io/">
   <link rel="canonical" href="https://itsmerizzi.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-  <header>
-    <h1>Augusto Rizzi</h1>
-    <p class="headline">Software Engineer (backend-focused full stack)</p>
-    <p class="muted">Porto Alegre, Brazil</p>
-    <p>Backend-focused full stack developer with 4+ years of professional experience building and maintaining high-performance systems in fintech and ERP. I have refactored critical algorithms, designed REST APIs, built real-time WebSocket platforms and integrated third-party services, applying SOLID, Clean Code, DDD and TDD.</p>
-    <ul class="contact">
-      <li><a href="mailto:augusto04rizzi@gmail.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/augustojoserizzi">LinkedIn</a></li>
-      <li><a href="https://github.com/itsmerizzi">GitHub</a></li>
-    </ul>
-  </header>
-
-  <main>
-    <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
-
-      <article>
-        <h3>Software Engineer · Clube do Valor</h3>
-        <p class="muted">Oct 2025 – present · Remote, Brazil</p>
-        <ul>
-          <li>Own and maintain a mission-critical portfolio management system used daily by investment managers to allocate and rebalance client assets across multiple brokers.</li>
-          <li>Refactored complex asset allocation algorithms and removed N+1 query bottlenecks, cutting execution time from 30s to 2–3s.</li>
-          <li>Designed and built a real-time order allocation platform with WebSockets (Laravel Reverb) that replaced spreadsheets and was adopted by the entire trading desk.</li>
-          <li>Built an event-driven integration between HubSpot CRM and internal systems.</li>
-          <li>Received the monthly “Clubista de Valor” top-performer award (March 2026), among 300+ staff, within the first four months.</li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Software Engineer · ERP Eccosys</h3>
-        <p class="muted">Feb 2023 – Oct 2025 · Bento Gonçalves, Brazil</p>
-        <ul>
-          <li>Built “PDV Eccosys” from scratch, a point-of-sale system with real-time stock lookup and a keyboard-driven interface (checkout under 30 seconds).</li>
-          <li>Developed REST APIs and full stack features on a platform used by thousands of businesses.</li>
-          <li>Built and maintained monoliths and distributed microservices, with event-driven architecture on AWS SQS.</li>
-          <li>Integrated third-party APIs and webhooks, with emphasis on financial solutions and electronic invoicing.</li>
-          <li>Did code reviews and improved a legacy codebase following SOLID, Clean Code and design patterns.</li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Software Engineer · HOS Sistemas de Informática</h3>
-        <p class="muted">Jul 2022 – Jan 2023 · Brazil</p>
-        <ul>
-          <li>Supported PHP-based systems for pharmacy clients, including tax and fiscal compliance.</li>
-          <li>Queried and troubleshot Firebird and SQLite databases and administered Linux client environments.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-
-      <article>
-        <h3><a href="https://github.com/itsmerizzi/payment-processing-platform">Payment Processing Platform</a></h3>
-        <p>A simulated payment processing platform built in stages for study, with idempotent APIs, a transactional outbox, queue workers with retries and a dead-letter queue, signed webhooks and per-merchant isolation.</p>
-        <p class="muted">Go · PostgreSQL · SQS (ElasticMQ locally) · Prometheus · Docker</p>
-      </article>
-
-      <article>
-        <h3><a href="https://github.com/itsmerizzi/fraud-stream">fraud-stream</a></h3>
-        <p>A streaming fraud-detection pipeline on Kafka with exactly-once rule decisions, backpressure and a dead-letter queue, built to find out how much load it takes, where it breaks and what it still guarantees when parts of it fail.</p>
-        <p class="muted">Go · Kafka · PostgreSQL · Prometheus · Grafana · Docker</p>
-      </article>
-
-      <article>
-        <h3><a href="https://github.com/itsmerizzi/agent-orchestration-system">Agent Orchestration System</a></h3>
-        <p>A multi-agent incident-triage demo that runs locally: a supervisor routes alerts to specialized agents, and risky actions on critical services pause until a human approves or rejects them.</p>
-        <p class="muted">Python · LangGraph · FastAPI · Celery · Redis · PostgreSQL · ChromaDB · React · Docker</p>
-      </article>
-    </section>
-
-    <section aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
-      <dl>
-        <dt>Languages</dt>
-        <dd>PHP, JavaScript, TypeScript, Python, Go</dd>
-        <dt>Frameworks</dt>
-        <dd>Laravel, Vue.js, AngularJS, jQuery</dd>
-        <dt>Databases</dt>
-        <dd>MySQL, PostgreSQL, SQLite, Firebird</dd>
-        <dt>Architecture</dt>
-        <dd>REST APIs, WebSockets, event-driven architecture, MVC, DDD, SOLID, Clean Code</dd>
-        <dt>Tools</dt>
-        <dd>Docker, Git, GitHub, AWS SQS, PHPUnit, n8n, HubSpot</dd>
-        <dt>Spoken languages</dt>
-        <dd>Portuguese (native), English (professional working proficiency)</dd>
-      </dl>
-    </section>
-
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <article>
-        <h3>Postgraduate Degree, Software Architecture</h3>
-        <p class="muted">FIAP · In progress, expected June 2027</p>
-      </article>
-      <article>
-        <h3>Bachelor’s Degree, Systems Analysis and Development</h3>
-        <p class="muted">PUCRS Online · Graduated 2025</p>
-      </article>
-    </section>
-  </main>
-
-  <footer>
-    <h2>Contact</h2>
-    <ul class="contact">
-      <li><a href="mailto:augusto04rizzi@gmail.com">augusto04rizzi@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/augustojoserizzi">linkedin.com/in/augustojoserizzi</a></li>
-      <li><a href="https://github.com/itsmerizzi">github.com/itsmerizzi</a></li>
-    </ul>
-  </footer>
+  <div id="root"></div>
+  <noscript>Augusto José Rizzi, Software Engineer. This page needs JavaScript. Contact: augusto04rizzi@gmail.com</noscript>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
