@@ -1,0 +1,71 @@
+:root {
+  --bg: #fff;
+  --text: #1a1f2b;
+  --muted: #4b5563;
+  --accent: #0b57d0;
+  --line: #dfe3ea;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1318;
+    --text: #e6e9ef;
+    --muted: #a8b0bd;
+    --accent: #8ab4f8;
+    --line: #2a313c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1 { margin: 0; font-size: 2.25rem; line-height: 1.2; }
+h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+p { margin: 0.5rem 0; }
+
+.headline { font-size: 1.2rem; font-weight: 600; }
+.muted { margin-top: 0.15rem; color: var(--muted); font-size: 0.93rem; }
+
+section, footer {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+article + article { margin-top: 1.75rem; }
+ul { padding-left: 1.2rem; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Larger tap targets on touch screens */
+.contact a { display: inline-block; padding: 0.35rem 0; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+@media (max-width: 34rem) {
+  body { padding-top: 2rem; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 0.75rem; }
+}
