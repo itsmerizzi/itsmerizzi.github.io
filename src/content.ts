@@ -4,6 +4,11 @@ export const github = 'https://github.com/itsmerizzi'
 
 export const jobs = [
   {
+    logos: [
+      { src: '/logos/zerofila.webp', width: 56, height: 56, name: 'Zerofila', url: 'https://www.pipeor.com/', tile: false },
+      { src: '/logos/sicredi.webp', width: 128, height: 32, name: 'Sicredi', url: 'https://www.sicredi.com.br/home/', tile: true },
+    ],
+    photo: { name: 'team-zerofila', widths: [480, 800], width: 800, height: 600, alt: 'The Zerofila team standing inside a green neon Sicredi booth' },
     id: 'zerofila',
     tab: 'Zerofila',
     company: 'Zerofila by Pipeor',
@@ -14,6 +19,8 @@ export const jobs = [
     skills: [],
   },
   {
+    logos: [{ src: '/logos/clube-do-valor.webp', width: 160, height: 20, name: 'Clube do Valor', url: 'https://clubedovalor.com.br/', tile: true }],
+    photo: { name: 'team-clube', widths: [480, 800], width: 800, height: 600, alt: 'The Clube do Valor team in a large group photo at a company gathering' },
     id: 'clube',
     tab: 'Clube do Valor',
     company: 'Clube do Valor',
@@ -29,6 +36,8 @@ export const jobs = [
     skills: ['PHP', 'Laravel', 'Vue.js', 'WebSockets', 'HubSpot API'],
   },
   {
+    logos: [{ src: '/logos/eccosys.webp', width: 134, height: 56, name: 'Eccosys', url: 'https://eccosys.com.br/', tile: false }],
+    photo: { name: 'team-eccosys', widths: [360, 640], width: 640, height: 693, alt: 'The Eccosys team posing together in the office' },
     id: 'eccosys',
     tab: 'Eccosys',
     company: 'Eccosys - ERP E-commerce',
@@ -44,6 +53,8 @@ export const jobs = [
     skills: [],
   },
   {
+    logos: [{ src: '/logos/hos.webp', width: 56, height: 56, name: 'HOS Systems', url: 'https://hossistemas.com.br/', tile: false }],
+    photo: null,
     id: 'hos',
     tab: 'HOS Systems',
     company: 'HOS Systems',

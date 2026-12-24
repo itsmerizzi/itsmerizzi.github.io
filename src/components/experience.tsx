@@ -1,6 +1,7 @@
 import { CalendarDays, ChevronRight, MapPin, Pill, ShoppingCart, Store, TrendingUp, type LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
+import { Photo } from '@/components/photo'
 import { TechList } from '@/components/tech-list'
 import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -47,7 +48,29 @@ export function Experience() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             <Card className="gap-4 px-5 sm:px-8">
               <div>
-                <h3 className="text-lg font-semibold">Software Engineer · {job.company}</h3>
+                <ul className="mb-4 flex flex-wrap items-center gap-3">
+                  {job.logos.map((logo) => (
+                    <li key={logo.name}>
+                      <a
+                        href={logo.url}
+                        rel="noopener noreferrer"
+                        className={`flex h-14 items-center justify-center overflow-hidden rounded-lg outline-none transition-[translate,box-shadow] duration-200 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:hover:-translate-y-0.5 ${logo.tile ? 'border bg-white px-3' : ''}`}
+                      >
+                        <img src={logo.src} width={logo.width} height={logo.height} alt={`${logo.name} website`} loading="lazy" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="text-lg font-semibold">
+                  Software Engineer ·{' '}
+                  <a
+                    href={job.logos[0].url}
+                    rel="noopener noreferrer"
+                    className="rounded-sm underline decoration-primary underline-offset-4 outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring"
+                  >
+                    {job.company}
+                  </a>
+                </h3>
                 <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <CalendarDays aria-hidden="true" className="size-4" />
@@ -75,6 +98,23 @@ export function Experience() {
               </ul>
               {job.note && <p className="rounded-lg bg-muted p-4 text-sm leading-relaxed text-muted-foreground">{job.note}</p>}
               {job.skills.length > 0 && <TechList label="Skills used" items={job.skills} />}
+              {job.photo && (
+                <motion.figure
+                  className={`mx-auto w-full overflow-hidden rounded-xl border bg-card p-1.5 shadow-lg ${job.photo.height > job.photo.width ? 'max-w-md' : 'max-w-2xl'}`}
+                  initial={{ opacity: 0, scale: 0.94, rotate: -1.5 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                >
+                  <div className="group overflow-hidden rounded-lg">
+                    <Photo
+                      photo={job.photo}
+                      sizes="(min-width: 768px) 660px, 90vw"
+                      className="transition-[scale] duration-500 motion-safe:group-hover:scale-105"
+                    />
+                  </div>
+                </motion.figure>
+              )}
             </Card>
           </motion.div>
         </TabsContent>

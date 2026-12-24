@@ -117,24 +117,39 @@
   }
 }
 
-/* Same bold color in both themes so the closing section always stands out. */
+/* Black in both themes; the accent line and glow keep it apart from the dark page. */
 .contact-band {
-  --ring: #171008;
-  background: linear-gradient(120deg, #ffb02e, #ff7a45);
-  color: #171008;
+  --ring: #ffffff;
+  background: radial-gradient(50% 60% at 50% 0%, rgb(138 180 248 / 0.18), transparent), #000;
+  color: #f5f7fb;
+  border-top: 3px solid;
+  border-image: linear-gradient(90deg, transparent, #8ab4f8 30%, #b794f6 70%, transparent) 1;
 }
 
 .contact-band .band-solid {
-  background: #171008;
-  color: #fff6ea;
+  background: #ffffff;
+  color: #000000;
 }
 
 .contact-band .band-outline {
-  background: rgb(255 255 255 / 0.45);
-  color: #171008;
-  border: 1px solid #171008;
+  background: transparent;
+  color: #f5f7fb;
+  border: 1px solid #6b7385;
 }
 
 .contact-band .band-outline:hover {
-  background: rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating {
+    animation: float 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  to {
+    translate: var(--dx) var(--dy);
+    rotate: 10deg;
+  }
 }

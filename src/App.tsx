@@ -12,15 +12,16 @@ import {
   MapPin,
   Rocket,
   Sparkles,
-  Trophy,
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
 import { MotionConfig, motion, useScroll } from 'motion/react'
 import type { ReactNode } from 'react'
 import { siGithub } from 'simple-icons'
+import { AwardCard } from '@/components/award-card'
 import { Counter } from '@/components/counter'
 import { Experience } from '@/components/experience'
+import { FloatingIcons } from '@/components/floating-icons'
 import { ProjectCard } from '@/components/project-card'
 import { Spotlight } from '@/components/spotlight'
 import { BrandIcon, TechList } from '@/components/tech-list'
@@ -33,8 +34,9 @@ import { reveal } from '@/lib/reveal'
 const nav = ['experience', 'projects', 'skills', 'education', 'contact']
 const linkClass = 'rounded-sm outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring'
 const wrap = 'mx-auto w-full max-w-5xl px-5'
-const lift =
-  'h-full transition-[translate,border-color,box-shadow] duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/10 motion-safe:hover:-translate-y-1'
+const hoverLift =
+  'transition-[translate,border-color,box-shadow] duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/10 motion-safe:hover:-translate-y-1'
+const lift = `h-full ${hoverLift}`
 const iconBox =
   'inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary transition-[rotate,scale] duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6'
 
@@ -88,12 +90,9 @@ export default function App() {
       </a>
 
       <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-        <div className={`${wrap} flex flex-wrap items-center gap-x-6`}>
-          <a href="#main" className={`${linkClass} mr-auto py-3 font-bold`}>
-            Augusto Rizzi
-          </a>
-          <nav aria-label="Sections" className="order-last w-full sm:order-none sm:w-auto">
-            <ul className="flex flex-wrap gap-x-3 text-sm text-muted-foreground sm:gap-x-6">
+        <div className="relative mx-auto flex flex-wrap items-center justify-center gap-x-2 px-3 py-1 sm:px-16 sm:py-0">
+          <nav aria-label="Sections">
+            <ul className="flex flex-wrap justify-center gap-x-2 text-[13px] text-muted-foreground min-[360px]:gap-x-2.5 min-[360px]:text-sm sm:gap-x-8">
               {nav.map((id) => (
                 <li key={id}>
                   <a
@@ -106,7 +105,7 @@ export default function App() {
               ))}
             </ul>
           </nav>
-          <ThemeToggle />
+          <ThemeToggle className="relative sm:absolute sm:right-5" />
         </div>
         <motion.div aria-hidden="true" className="h-0.5 origin-left bg-primary" style={{ scaleX: scrollYProgress }} />
       </header>
@@ -116,7 +115,17 @@ export default function App() {
           <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
           <div aria-hidden="true" className="blob absolute -top-10 left-[8%] -z-10 size-72 rounded-full" />
           <div aria-hidden="true" className="blob blob-alt absolute right-[6%] bottom-16 -z-10 size-80 rounded-full" />
-          <div className={`${wrap} py-20 text-center sm:py-28`}>
+          <FloatingIcons />
+          <div className={`${wrap} py-14 text-center sm:py-20`}>
+            <motion.div {...reveal()} className="mb-6">
+              <img
+                src="/photos/avatar.webp"
+                width={432}
+                height={432}
+                alt="Pixel-art portrait of Augusto, with curly hair, glasses and a moustache"
+                className="mx-auto size-32 rounded-full border-4 border-card bg-black shadow-xl ring-2 ring-primary transition-[rotate,scale] duration-300 motion-safe:hover:scale-105 motion-safe:hover:-rotate-3 sm:size-36"
+              />
+            </motion.div>
             <motion.p
               {...reveal()}
               className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-sm text-muted-foreground"
@@ -149,7 +158,7 @@ export default function App() {
         </div>
 
         <section aria-label="Highlights" className={wrap}>
-          <ul className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
+          <ul className="mx-auto grid max-w-2xl items-start gap-4 sm:grid-cols-2">
             <motion.li {...reveal()}>
               <Card className={`group flex-row items-center gap-4 px-6 ${lift}`}>
                 <span aria-hidden="true" className={`${iconBox} size-14`}>
@@ -164,22 +173,7 @@ export default function App() {
               </Card>
             </motion.li>
             <motion.li {...reveal(0.12)}>
-              <Card className={`group flex-row items-center gap-4 px-6 ${lift}`}>
-                <motion.span
-                  aria-hidden="true"
-                  className="inline-flex size-14 shrink-0 items-center justify-center rounded-lg bg-amber-400/20 text-amber-700 dark:text-amber-300"
-                  initial={{ rotate: 0, scale: 0.6 }}
-                  whileInView={{ rotate: [0, -14, 12, -8, 0], scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.4 }}
-                >
-                  <Trophy className="size-7" />
-                </motion.span>
-                <p className="text-muted-foreground">
-                  <span className="block text-xl font-bold text-foreground">Clubista de Valor</span>
-                  Top performer among 300+ staff, March 2026
-                </p>
-              </Card>
+              <AwardCard className={`group ${hoverLift}`} />
             </motion.li>
           </ul>
         </section>
@@ -238,7 +232,7 @@ export default function App() {
               <motion.li key={item.title} {...reveal(i * 0.12)}>
                 <Card className={`group gap-2 px-6 ${lift}`}>
                   <span className="flex h-16 w-28 items-center justify-center rounded-lg border bg-white transition-[rotate,scale] duration-300 motion-safe:group-hover:scale-105">
-                    <img src={item.logo.src} width={item.logo.width} height={item.logo.height} alt="" />
+                    <img src={item.logo.src} width={item.logo.width} height={item.logo.height} alt={`${item.school} logo`} loading="lazy" />
                   </span>
                   <h3 className="font-semibold">{item.title}</h3>
                   <p>
