@@ -2,13 +2,6 @@ export const email = 'augusto04rizzi@gmail.com'
 export const linkedin = 'https://www.linkedin.com/in/augustojoserizzi'
 export const github = 'https://github.com/itsmerizzi'
 
-export const stats = [
-  { value: '4+', label: 'years of professional experience' },
-  { value: '90%+', label: 'faster asset allocation engine' },
-  { value: '30s → 2–3s', label: 'allocation execution time' },
-  { value: '300+', label: 'staff; I won the top-performer award “Clubista de Valor”' },
-]
-
 export const jobs = [
   {
     id: 'zerofila',
@@ -104,11 +97,15 @@ export const education = [
   {
     title: 'Postgraduate (Lato Sensu) in Software Architecture',
     school: 'FIAP',
+    url: 'https://www.fiap.com.br/',
+    logo: { src: '/logos/fiap.webp', width: 96, height: 28 },
     period: 'May 2026 – May 2027 (in progress)',
   },
   {
     title: 'Analysis and Systems Development',
     school: 'Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS)',
+    url: 'https://portal.pucrs.br/',
+    logo: { src: '/logos/pucrs.webp', width: 39, height: 56 },
     period: 'Jun 2023 – Dec 2025',
   },
 ]

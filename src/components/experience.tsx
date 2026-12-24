@@ -1,9 +1,12 @@
+import { CalendarDays, ChevronRight, MapPin, Pill, ShoppingCart, Store, TrendingUp, type LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/badge'
+import { TechList } from '@/components/tech-list'
 import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { jobs } from '@/content'
+
+const icons: Record<string, LucideIcon> = { zerofila: ShoppingCart, clube: TrendingUp, eccosys: Store, hos: Pill }
 
 export function Experience() {
   const [active, setActive] = useState(jobs[0].id)
@@ -14,52 +17,66 @@ export function Experience() {
         aria-label="Company"
         className="grid w-full grid-cols-2 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto sm:grid-cols-4"
       >
-        {jobs.map((job) => (
-          <TabsTrigger key={job.id} value={job.id} className="group h-11 cursor-pointer">
-            {active === job.id && (
-              <motion.span
-                layoutId="tab-indicator"
-                layoutDependency={active}
-                data-tab-indicator
-                className="absolute inset-0 rounded-md bg-primary shadow-sm"
-                transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-              />
-            )}
-            {/* Press effect on the label only: scaling the trigger would skew the indicator's measurement. */}
-            <span
-              className={`relative z-10 transition-[color,scale] duration-200 group-active:duration-0 motion-safe:group-active:scale-90 ${active === job.id ? 'text-primary-foreground' : ''}`}
-            >
-              {job.tab}
-            </span>
-          </TabsTrigger>
-        ))}
+        {jobs.map((job) => {
+          const Icon = icons[job.id]
+          return (
+            <TabsTrigger key={job.id} value={job.id} className="group h-11 cursor-pointer">
+              {active === job.id && (
+                <motion.span
+                  layoutId="tab-indicator"
+                  layoutDependency={active}
+                  data-tab-indicator
+                  className="absolute inset-0 rounded-md bg-primary shadow-sm"
+                  transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                />
+              )}
+              {/* Press effect on the label only: scaling the trigger would skew the indicator's measurement. */}
+              <span
+                className={`relative z-10 flex items-center gap-1.5 transition-[color,scale] duration-200 group-active:duration-0 motion-safe:group-active:scale-90 ${active === job.id ? 'text-primary-foreground' : ''}`}
+              >
+                <Icon aria-hidden="true" className="transition-[rotate] motion-safe:group-hover:-rotate-12" />
+                {job.tab}
+              </span>
+            </TabsTrigger>
+          )
+        })}
       </TabsList>
 
       {jobs.map((job) => (
         <TabsContent key={job.id} value={job.id} className="rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring">
-          <Card className="gap-4 px-5 sm:px-8">
-            <div>
-              <h3 className="text-lg font-semibold">Software Engineer · {job.company}</h3>
-              <p className="text-sm text-muted-foreground">
-                {job.period} · {job.place}
-              </p>
-            </div>
-            <ul className="list-disc space-y-2 pl-5 leading-relaxed">
-              {job.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            {job.note && <p className="rounded-lg bg-muted p-4 text-sm leading-relaxed text-muted-foreground">{job.note}</p>}
-            {job.skills.length > 0 && (
-              <ul aria-label="Skills used" className="flex flex-wrap gap-2">
-                {job.skills.map((skill) => (
-                  <li key={skill}>
-                    <Badge variant="secondary">{skill}</Badge>
-                  </li>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+            <Card className="gap-4 px-5 sm:px-8">
+              <div>
+                <h3 className="text-lg font-semibold">Software Engineer · {job.company}</h3>
+                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <CalendarDays aria-hidden="true" className="size-4" />
+                    {job.period}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <MapPin aria-hidden="true" className="size-4" />
+                    {job.place}
+                  </span>
+                </p>
+              </div>
+              <ul className="space-y-2 leading-relaxed">
+                {job.points.map((point, i) => (
+                  <motion.li
+                    key={point}
+                    className="flex gap-2"
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 + i * 0.07 }}
+                  >
+                    <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-primary" />
+                    <span>{point}</span>
+                  </motion.li>
                 ))}
               </ul>
-            )}
-          </Card>
+              {job.note && <p className="rounded-lg bg-muted p-4 text-sm leading-relaxed text-muted-foreground">{job.note}</p>}
+              {job.skills.length > 0 && <TechList label="Skills used" items={job.skills} />}
+            </Card>
+          </motion.div>
         </TabsContent>
       ))}
     </Tabs>

@@ -1,7 +1,9 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --background: #fbfcfe;
   --foreground: #161b26;
   --card: #ffffff;
@@ -21,26 +23,25 @@
   --spot: rgb(11 87 208 / 0.09);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0e14;
-    --foreground: #e8ebf2;
-    --card: #121722;
-    --card-foreground: #e8ebf2;
-    --primary: #8ab4f8;
-    --primary-foreground: #0b0e14;
-    --secondary: #1d2533;
-    --secondary-foreground: #dbe3f3;
-    --muted: #171d29;
-    --muted-foreground: #a9b2c3;
-    --accent: #1d2738;
-    --accent-foreground: #e8ebf2;
-    --destructive: #f2b8b5;
-    --border: #252d3c;
-    --input: #343e52;
-    --ring: #8ab4f8;
-    --spot: rgb(138 180 248 / 0.11);
-  }
+.dark {
+  color-scheme: dark;
+  --background: #0b0e14;
+  --foreground: #e8ebf2;
+  --card: #121722;
+  --card-foreground: #e8ebf2;
+  --primary: #8ab4f8;
+  --primary-foreground: #0b0e14;
+  --secondary: #1d2533;
+  --secondary-foreground: #dbe3f3;
+  --muted: #171d29;
+  --muted-foreground: #a9b2c3;
+  --accent: #1d2738;
+  --accent-foreground: #e8ebf2;
+  --destructive: #f2b8b5;
+  --border: #252d3c;
+  --input: #343e52;
+  --ring: #8ab4f8;
+  --spot: rgb(138 180 248 / 0.11);
 }
 
 @theme inline {
@@ -81,9 +82,59 @@
 }
 
 .spotlight {
-  background: radial-gradient(32rem circle at var(--x, 50%) var(--y, 0), var(--spot), transparent 65%);
+  background: radial-gradient(14rem circle at var(--x, 50%) var(--y, 0), color-mix(in srgb, var(--spot) 70%, transparent), transparent 70%);
 }
 
 .hero-glow {
   background: radial-gradient(60% 70% at 50% 0%, var(--spot), transparent 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent);
+}
+
+.blob {
+  background: radial-gradient(closest-side, var(--spot), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blob {
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .blob-alt {
+    animation-delay: -6s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 6rem 3rem;
+  }
+}
+
+/* Same bold color in both themes so the closing section always stands out. */
+.contact-band {
+  --ring: #171008;
+  background: linear-gradient(120deg, #ffb02e, #ff7a45);
+  color: #171008;
+}
+
+.contact-band .band-solid {
+  background: #171008;
+  color: #fff6ea;
+}
+
+.contact-band .band-outline {
+  background: rgb(255 255 255 / 0.45);
+  color: #171008;
+  border: 1px solid #171008;
+}
+
+.contact-band .band-outline:hover {
+  background: rgb(255 255 255 / 0.75);
 }

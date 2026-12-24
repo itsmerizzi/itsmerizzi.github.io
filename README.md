@@ -4,7 +4,7 @@ Personal portfolio landing page: experience, projects, skills, education and con
 
 ## Stack
 
-Vite, React, TypeScript, Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) and [motion](https://motion.dev). Text lives in `src/content.ts`.
+Vite, React, TypeScript, Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) and [motion](https://motion.dev), with lucide and [simple-icons](https://simpleicons.org) for icons. Text lives in `src/content.ts`. The light/dark toggle is remembered in `localStorage`; `public/theme.js` applies it before the first paint.
 
 ## Run and build
 
