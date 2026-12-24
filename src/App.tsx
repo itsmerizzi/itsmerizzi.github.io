@@ -134,7 +134,7 @@ export default function App() {
               Porto Alegre, Rio Grande do Sul, Brazil
             </motion.p>
             <motion.h1 {...reveal(0.1)} className="mt-6 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-              Augusto José Rizzi
+              Augusto Rizzi
             </motion.h1>
             <motion.p {...reveal(0.2)} className="mt-4 text-lg font-semibold text-balance text-primary sm:text-2xl">
               Software Engineer | PHP, Python, Golang | Scalable Web Platforms
@@ -276,7 +276,7 @@ export default function App() {
                 </a>
               </Button>
             </motion.div>
-            <p className="mt-14 text-sm font-medium">Augusto José Rizzi · Porto Alegre, Brazil</p>
+            <p className="mt-14 text-sm font-medium">Augusto Rizzi · Porto Alegre, Brazil</p>
           </div>
         </section>
       </main>
